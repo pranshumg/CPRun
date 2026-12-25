@@ -1,0 +1,21 @@
+{
+  "port": 10043,
+  "windows": {
+    "compiler": "g++",
+    "std": "c++23",
+    "debug": ["-O1", "-g", "-Wall", "-Wextra", "-D_GLIBCXX_DEBUG"],
+    "release": ["-O2"]
+  },
+  "linux": {
+    "compiler": "g++",
+    "std": "c++23",
+    "debug": ["-O1", "-g", "-Wall", "-Wextra", "-D_GLIBCXX_DEBUG", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"],
+    "release": ["-O2"]
+  },
+  "mac": {
+    "compiler": "g++",
+    "std": "c++23",
+    "debug": ["-O1", "-g", "-Wall", "-Wextra", "-D_GLIBCXX_DEBUG"],
+    "release": ["-O2"]
+  }
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+tool="$(dirname "$(readlink -f "$0")")/cprun.py"
+python=python3
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)  # Git Bash: python3 is often only a Microsoft Store link
+    python3 -c "" 2>/dev/null || python=python ;;
+esac
+exec "$python" "$tool" get "$@"

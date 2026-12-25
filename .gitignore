@@ -1,0 +1,6 @@
+__pycache__/
+.cprun/
+
+# Personal settings and templates
+config.local.json
+template.*
