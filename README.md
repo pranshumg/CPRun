@@ -66,7 +66,7 @@ runsamples A 2
   - Ubuntu: `sudo apt install g++`
   - macOS: `brew install gcc`
 
-Then open a new terminal and check that both show a version. On Linux and macOS, type `python3` instead of `python`.
+Then open a new terminal and check that both show a version. On Linux and macOS, type `python3` instead of `python`. On macOS, `g++` may show Apple Clang. That's fine: CPRun finds the GCC you installed with `brew`.
 
 ```
 python --version
@@ -175,6 +175,6 @@ Still stuck? [Open an issue](https://github.com/pranshumg/cprun/issues) and past
 ## Good to know
 
 - Your code and samples stay on your computer. CPRun uploads nothing.
-- Tested on Windows 11 and Ubuntu. macOS (12.3 or newer) should work but hasn't been tested yet.
+- Tested on Windows, Linux and macOS. On macOS, you need version 12.3 or newer.
 - The samples come from [Competitive Companion](https://github.com/jmerle/competitive-companion) by Jasper van Merle. Thank you!
 - CPRun is free to use under the [MIT license](LICENSE).
