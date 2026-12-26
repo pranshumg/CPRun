@@ -57,7 +57,7 @@ DEFAULTS = {
         "std": "c++23",
         "debug": ["-O1", "-g", "-Wall", "-Wextra", "-D_GLIBCXX_DEBUG"],
         "release": ["-O2"],
-        "always": [],
+        "always": ["-Wl,-stack_size,0x10000000"],  # 256 MB, for deep recursion
     },
 }
 # Newest first. Older compilers get the newest one that they know.
