@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install GCC on macOS
+        if: runner.os == 'macOS'
+        run: brew install gcc
+      - name: Allow the commands to run
+        if: runner.os != 'Windows'
+        run: chmod +x getsamples runsamples
+      - name: Test CPRun
+        run: python tests/test_cprun.py
