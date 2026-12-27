@@ -12,11 +12,7 @@ First time here? Do the [setup](#setup) first. It's needed only once.
 
 Make a folder for the contest, open it, and run `getsamples`:
 
-```
-mkdir Round-118
-cd Round-118
-getsamples
-```
+<img src="images/cmd-getsamples.png" alt="mkdir Round-118, cd Round-118, getsamples" width="420">
 
 Then click the green **+** in your browser. Where you click decides what is saved:
 
@@ -24,7 +20,7 @@ Then click the green **+** in your browser. Where you click decides what is save
 
 You'll see each problem as it is saved:
 
-<img src="images/contest.png" alt="getsamples saving the samples of five problems" width="560">
+<img src="images/contest.png" alt="getsamples saving the samples of five problems" width="580">
 
 In a live contest, wait for it to start before you click.
 
@@ -34,9 +30,7 @@ Save it in the same folder: `A.cpp` for problem A, `B.cpp` for problem B, and so
 
 ### 3. Test it
 
-```
-runsamples A
-```
+<img src="images/cmd-runsamples.png" alt="runsamples A" width="420">
 
 This runs your code on **every sample** of problem A. Left: two samples fail. Right: all of them pass.
 
@@ -44,9 +38,7 @@ This runs your code on **every sample** of problem A. Left: two samples fail. Ri
 
 Want to test **only one sample**? Add its number:
 
-```
-runsamples A 2
-```
+<img src="images/cmd-one-sample.png" alt="runsamples A 2" width="420">
 
 ![runsamples A 2 on only sample 2: failed on the left, passed on the right](images/one-sample.png)
 
@@ -68,17 +60,31 @@ runsamples A 2
 
 Then open a new terminal and check that both show a version. On Linux and macOS, type `python3` instead of `python`. On macOS, `g++` may show Apple Clang. That's fine: CPRun finds the GCC you installed with `brew`.
 
+<img src="images/cmd-version.png" alt="python --version, g++ --version" width="420">
+
+<details>
+<summary>Show code</summary>
+
 ```
 python --version
 g++ --version
 ```
 
+</details>
+
 ### Step 2: Download CPRun
+
+<img src="images/cmd-clone.png" alt="git clone the CPRun repo, then cd cprun" width="444">
+
+<details>
+<summary>Show code</summary>
 
 ```
 git clone https://github.com/pranshumg/cprun
 cd cprun
 ```
+
+</details>
 
 No git? Click **Code → Download ZIP** at the top of this page, unzip it, and open a terminal in the folder that contains `cprun.py`.
 
@@ -90,33 +96,61 @@ Run the lines for your system **inside the CPRun folder**.
 
 **Windows (PowerShell)**
 
+<img src="images/cmd-path-windows.png" alt="PowerShell: add the CPRun folder to Path" width="680">
+
+<details>
+<summary>Show code</summary>
+
 ```powershell
 [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$PWD", 'User')
 ```
 
+</details>
+
 Using Git Bash? Run this line in PowerShell once, then open a new Git Bash window.
 
 **Linux (Bash)**
+
+<img src="images/cmd-path-linux.png" alt="chmod and add CPRun to PATH in .bashrc" width="471">
+
+<details>
+<summary>Show code</summary>
 
 ```bash
 chmod +x getsamples runsamples
 echo "export PATH=\"\$PATH:$PWD\"" >> ~/.bashrc
 ```
 
+</details>
+
 **macOS, or Linux with Zsh**
+
+<img src="images/cmd-path-zsh.png" alt="chmod and add CPRun to PATH in .zshrc" width="462">
+
+<details>
+<summary>Show code</summary>
 
 ```bash
 chmod +x getsamples runsamples
 echo "export PATH=\"\$PATH:$PWD\"" >> ~/.zshrc
 ```
 
+</details>
+
 ### Step 4: Check it
 
 Open a **new** terminal. If you use the terminal in VS Code, close VS Code completely and open it again. Then run:
 
+<img src="images/cmd-help.png" alt="runsamples --help" width="420">
+
+<details>
+<summary>Show code</summary>
+
 ```
 runsamples --help
 ```
+
+</details>
 
 If you see a list of options, you're ready. Go to [How to use it](#how-to-use-it).
 
@@ -138,7 +172,7 @@ If you see a list of options, you're ready. Go to [How to use it](#how-to-use-it
 
 If your code gets stuck in an infinite loop, CPRun stops it for you. Here only sample 1 is run:
 
-<img src="images/loop.png" alt="runsamples stopping an infinite loop" width="560">
+<img src="images/loop.png" alt="runsamples stopping an infinite loop" width="580">
 
 ## Extras
 
